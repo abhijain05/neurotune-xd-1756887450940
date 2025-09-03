@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="MaterialDataView">
+    <Title>SAP</Title>
+    <Panel id="rootPanel" design="Transparent" width="100%" height="100%">
+      <!-- Top application header elements (dropdown, More button) -->
+      <FlowLayout id="applicationHeaderLayout" width="100%" padding="10px 0 10px 0">
+        <DropDownByKey id="headerDropdown" enabled="true" selectedKey="{/Header/SelectedOption}" width="150px" tooltip="Select an option">
+          <Items>
+            <Item key="empty" value=""/>
+            <Item key="option1" value="Option 1"/>
+            <Item key="option2" value="Option 2"/>
+          </Items>
+          <EventHandlers>
+            <OnSelect action="onDropDownSelect"/>
+          </EventHandlers>
+        </DropDownByKey>
+        <Button id="moreButton" text="More" type="Transparent" iconSrc="sap-icon://slim-arrow-down" iconPosition="After" tooltip="More options" margin="0 0 0 10px">
+          <EventHandlers>
+            <OnAction action="onActionMore"/>
+          </EventHandlers>
+        </Button>
+      </FlowLayout>
+      
+      <!-- Main Content Area -->
+      <Panel id="contentPanel" design="Transparent" padding="20px">
+        <TextView id="materialDataTitle" text="Material Data" design="H2" accessibilityDescription="Material Data Section"/>
+        
+        <FormContainer id="materialDataForm" layout="GridLayout" columns="2" columnCount="2" margin="20px 0 0 0">
+          <!-- Material Number -->
+          <FormElement id="feMaterialNumberPrimary">
+            <Label id="lblMaterialNumber" text="Material NUMBER:"/>
+            <FlowLayout id="flMaterialNumberInput">
+              <InputField id="inMaterialNumber" value="{/MaterialData/MaterialNumber}" maxLength="18" width="200px" tooltip="Enter Material Number"/>
+              <Button id="btnSearchMaterial" iconSrc="sap-icon://search" tooltip="Search Material" margin="0 0 0 5px">
+                <EventHandlers>
+                  <OnAction action="onActionSearchMaterial"/>
+                </EventHandlers>
+              </Button>
+            </FlowLayout>
+          </FormElement>
+          <FormElement id="feMaterialNumberEmpty" labelPlacement="None">
+            <!-- Empty cell for alignment in a 2-column grid -->
+          </FormElement>
+
+          <!-- Created On -->
+          <FormElement id="feCreatedOnPrimary">
+            <Label id="lblCreatedOn" text="Created On:"/>
+            <InputField id="inCreatedOn" value="{/MaterialData/CreatedOn}" type="Date" width="100px" readOnly="true" tooltip="Date of creation"/>
+          </FormElement>
+          <FormElement id="feCreatedOnEmpty" labelPlacement="None">
+            <!-- Empty cell for alignment -->
+          </FormElement>
+
+          <!-- Created Time & CHECKBOX 1 -->
+          <FormElement id="feCreatedTimePrimary">
+            <Label id="lblCreatedTime" text="Created Time:"/>
+            <InputField id="inCreatedTime" value="{/MaterialData/CreatedTime}" type="Time" width="100px" readOnly="true" tooltip="Time of creation"/>
+          </FormElement>
+          <FormElement id="feCheckbox1Secondary" labelPlacement="None">
+            <CheckBox id="cbCheckbox1" text="CHECKBOX 1" checked="{/MaterialData/Checkbox1Selected}" tooltip="Toggle Checkbox 1">
+              <EventHandlers>
+                <OnAction action="onCheckbox1Toggle"/>
+              </EventHandlers>
+            </CheckBox>
+          </FormElement>
+
+          <!-- Created By -->
+          <FormElement id="feCreatedByPrimary">
+            <Label id="lblCreatedBy" text="Created By:"/>
+            <InputField id="inCreatedBy" value="{/MaterialData/CreatedBy}" maxLength="12" width="150px" readOnly="true" tooltip="User who created material"/>
+          </FormElement>
+          <FormElement id="feCreatedByEmpty" labelPlacement="None">
+            <!-- Empty cell for alignment -->
+          </FormElement>
+
+          <!-- Material Type & CHECKBOX 2 -->
+          <FormElement id="feMaterialTypePrimary">
+            <Label id="lblMaterialType" text="Material type:"/>
+            <InputField id="inMaterialType" value="{/MaterialData/MaterialType}" maxLength="4" width="80px" readOnly="true" tooltip="Material type"/>
+          </FormElement>
+          <FormElement id="feCheckbox2Secondary" labelPlacement="None">
+            <CheckBox id="cbCheckbox2" text="CHECKBOX 2" checked="{/MaterialData/Checkbox2Selected}" tooltip="Toggle Checkbox 2">
+              <EventHandlers>
+                <OnAction action="onCheckbox2Toggle"/>
+              </EventHandlers>
+            </CheckBox>
+          </FormElement>
+
+          <!-- Material Group -->
+          <FormElement id="feMaterialGroupPrimary">
+            <Label id="lblMaterialGroup" text="Material Group:"/>
+            <InputField id="inMaterialGroup" value="{/MaterialData/MaterialGroup}" maxLength="9" width="100px" readOnly="true" tooltip="Material group"/>
+          </FormElement>
+          <FormElement id="feMaterialGroupEmpty" labelPlacement="None">
+            <!-- Empty cell for alignment -->
+          </FormElement>
+        </FormContainer>
+
+        <!-- Radio Buttons -->
+        <FlowLayout id="radioGroupFlowLayout" margin="20px 0 0 0">
+          <RadioButtonGroup id="rbgOptions" selectedKey="{/MaterialData/SelectedRadio}" valueSet="MaterialRadioOptions">
+            <RadioButton id="rbRadio1" text="radio1" key="radio1" enabled="true" checked="true">
+              <EventHandlers>
+                <OnAction action="onSelectRadio"/>
+              </EventHandlers>
+            </RadioButton>
+            <RadioButton id="rbRadio2" text="radio2" key="radio2" enabled="true" margin="0 0 0 10px">
+              <EventHandlers>
+                <OnAction action="onSelectRadio"/>
+              </EventHandlers>
+            </RadioButton>
+            <RadioButton id="rbRadio3" text="radio3" key="radio3" enabled="true" margin="0 0 0 10px">
+              <EventHandlers>
+                <OnAction action="onSelectRadio"/>
+              </EventHandlers>
+            </RadioButton>
+          </RadioButtonGroup>
+        </FlowLayout>
+      </Panel>
+
+      <!-- Bottom Buttons -->
+      <FlowLayout id="bottomButtonsFlowLayout" hAlign="End" padding="10px">
+        <Button id="btnGetData" text="GET DATA" design="Emphasized" tooltip="Fetch material data">
+          <EventHandlers>
+            <OnAction action="onActionGetGetData"/>
+          </EventHandlers>
+        </Button>
+        <Button id="btnExit" text="EXIT" design="Standard" margin="0 0 0 10px" tooltip="Exit the application">
+          <EventHandlers>
+            <OnAction action="onActionExit"/>
+          </EventHandlers>
+        </Button>
+      </FlowLayout>
+
+      <!-- Message Area at the very bottom -->
+      <MessageArea id="messageArea" width="100%" height="auto"/>
+
+    </Panel>
+  </View>
+
+  <Controller name="MaterialDataViewController">
+    <Methods>
+      <Method name="onActionGetGetData">
+        <Parameters/>
+        <Implementation>
+          <!-- Implement logic to fetch material data based on the input and selections -->
+          <!-- Example: IWDMessageManager msgMgr = wdComponentAPI.getMessageManager(); -->
+          <!-- msgMgr.reportSuccess("Data fetched successfully."); -->
+        </Implementation>
+      </Method>
+      <Method name="onActionExit">
+        <Parameters/>
+        <Implementation>
+          <!-- Implement logic to navigate back or close the application -->
+          <!-- Example: wdComponentAPI.getNavigationService().navigate("EXIT_PLUG"); -->
+        </Implementation>
+      </Method>
+      <Method name="onActionSearchMaterial">
+        <Parameters/>
+        <Implementation>
+          <!-- Implement logic to open a value help for material number -->
+          <!-- Example: wdComponentAPI.getWindowManager().createModalWindow("ValueHelpView", "Material Search").show(); -->
+        </Implementation>
+      </Method>
+      <Method name="onSelectRadio">
+        <Parameters>
+          <Parameter name="id" type="string"/>
+          <Parameter name="key" type="string"/>
+        </Parameters>
+        <Implementation>
+          <!-- Implement logic for radio button selection -->
+          <!-- Example: wdContext.currentMaterialDataElement().setSelectedRadio(key); -->
+        </Implementation>
+      </Method>
+      <Method name="onDropDownSelect">
+        <Parameters>
+          <Parameter name="id" type="string"/>
+          <Parameter name="key" type="string"/>
+        </Parameters>
+        <Implementation>
+          <!-- Implement logic for header dropdown selection -->
+          <!-- Example: wdContext.currentHeaderElement().setSelectedOption(key); -->
+        </Implementation>
+      </Method>
+      <Method name="onActionMore">
+        <Parameters/>
+        <Implementation>
+          <!-- Implement logic for "More" button (e.g., show a context menu or navigate to more options) -->
+        </Implementation>
+      </Method>
+      <Method name="onCheckbox1Toggle">
+        <Parameters>
+          <Parameter name="checked" type="boolean"/>
+        </Parameters>
+        <Implementation>
+          <!-- Implement logic when Checkbox 1 is toggled -->
+          <!-- Example: wdContext.currentMaterialDataElement().setCheckbox1Selected(checked); -->
+        </Implementation>
+      </Method>
+      <Method name="onCheckbox2Toggle">
+        <Parameters>
+          <Parameter name="checked" type="boolean"/>
+        </Parameters>
+        <Implementation>
+          <!-- Implement logic when Checkbox 2 is toggled -->
+          <!-- Example: wdContext.currentMaterialDataElement().setCheckbox2Selected(checked); -->
+        </Implementation>
+      </Method>
+    </Methods>
+  </Controller>
+</WebDynpro>
